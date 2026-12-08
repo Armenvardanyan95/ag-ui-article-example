@@ -1,17 +1,17 @@
 import { LlmAgent, type ReadonlyContext } from '@google/adk';
+import { ThinkingLevel } from '@google/genai';
 import { ClientToolset } from './ag-ui/client-tools';
 import { weatherTools } from './tools';
 
 export const weatherAgent = new LlmAgent({
   name: 'weather_agent',
-  model: process.env.GEMINI_MODEL ?? 'gemini-3.8-flash',
+  model: process.env.GEMINI_MODEL ?? 'gemini-4-hydrogen',
   description: 'Answers questions about the weather with real Open-Meteo data.',
   instruction,
   tools: [...weatherTools, new ClientToolset()],
   generateContentConfig: {
-    temperature: 0.3,
-    // With thinking on, Gemini sometimes returns an empty reply when it needs several tools.
-    thinkingConfig: { thinkingBudget: 0 },
+    // Low thinking keeps responses fast and cost-effective for straightforward tool calls.
+    thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
   },
 });
 

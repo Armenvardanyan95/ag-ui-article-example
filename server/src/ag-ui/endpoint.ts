@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { StreamingMode } from '@google/adk';
-import { EventType, RunAgentInputSchema, type AGUIEvent } from '@ag-ui/core';
+import { EventType, type AGUIEvent } from '@ag-ui/core';
+import { RunAgentInputSchema } from '@ag-ui/core/schemas';
 import { EventEncoder } from '@ag-ui/encoder';
 import { runner } from '../runner';
 import { toAgUiEvents } from './bridge';
